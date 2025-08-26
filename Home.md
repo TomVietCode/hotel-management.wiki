@@ -1,6 +1,6 @@
 # Hotel Management
 
-## Tổng quan dự án
-- Hệ thống quản lý đặt phòng khách sạn
-- Laravel 11 + Blade + MySQL
+## Project overview
+- A Hotel booking management system
+- Laravel 11 + Blade + MySQL + MVC
 - Agile/Scrum methodology
