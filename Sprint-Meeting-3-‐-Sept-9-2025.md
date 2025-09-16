@@ -1,6 +1,6 @@
 # User Stories
 
-## 1. Route
+## 5. Route
 
 **What it is:**  
 A route defines the path (URL) that the application responds to and maps it to a specific controller function.
@@ -18,7 +18,7 @@ Route::get('rooms/available', [RoomController::class, 'getAvailable']);
 Route::apiResource('bookings', BookingController::class);
 ```
 
-## 2. Controller
+## 6. Controller
 
 **What it is:**  
 A controller is responsible for handling incoming requests, processing data, and returning the appropriate response.
@@ -53,7 +53,7 @@ class BookingController extends Controller
 }
 ```
 
-## 3. View (Next.js)
+## 7. View (Next.js)
 
 **What it is:**  
 A view is the presentation layer that displays data and results to the user in a readable and structured format.
