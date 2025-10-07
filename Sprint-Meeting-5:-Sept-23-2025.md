@@ -1,1 +1,14 @@
-User Story 11: CRUD
+# User Stories
+
+## 11. CRUD
+
+### Concept:
+
+### Code:
+
+## 12. 
+
+### Concept: 
+
+### Code:
+
