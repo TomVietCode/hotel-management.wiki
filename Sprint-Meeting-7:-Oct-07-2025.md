@@ -32,6 +32,7 @@ class RoomApiController extends Controller
 ```
 
 ### Review: 
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/user-story-14.png?raw=true" alt="Alt text">
 
 ## 15: API Controller
 
