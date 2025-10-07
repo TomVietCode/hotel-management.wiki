@@ -1,10 +1,10 @@
 # User Stories
 ## 14: Develop Restful API in Laravel
 
-**Concept:**  
+### Concept:
 RESTful API (Representational State Transfer) is an architectural style for web services that uses HTTP methods (GET, POST, PUT, DELETE) to perform operations on resources. It follows stateless communication principles where each request contains all necessary information. RESTful APIs use standard HTTP status codes and typically return data in JSON format, making them platform-independent and easily consumable by various clients.
 
-**Code:**  
+### Code:  
 ```php
 <?php
 
@@ -31,14 +31,14 @@ class RoomApiController extends Controller
 }
 ```
 
-**Review:**  
+### Review: 
 
 ## 15: API Controller
 
-**Concept:**  
+### Concept:
 API Controller is a specialized controller class in Laravel that handles HTTP requests for API endpoints. It extends the base Controller class and focuses on returning JSON responses rather than HTML views. API controllers typically implement resource controllers with methods like index(), store(), show(), update(), and destroy() that correspond to CRUD operations, following RESTful conventions.
 
-**Code:**  
+### Code:  
 ```php
 <?php
 
@@ -142,4 +142,4 @@ class RoomController extends Controller
 }
 ```
 
-**Review:**  
+### Review: 
