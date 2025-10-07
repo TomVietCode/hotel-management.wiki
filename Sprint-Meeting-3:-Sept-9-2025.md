@@ -1,140 +1,175 @@
 # User Stories
 
-## 5. Route
-
-### Concept:
-A route defines the path (URL) that the application responds to and maps it to a specific controller function.
-
-### Code:
-```php
-// routes/api.php
-<?php
-
-use App\Http\Controllers\RoomController;
-use App\Http\Controllers\BookingController;
-use Illuminate\Support\Facades\Route;
-
-Route::get('rooms/available', [RoomController::class, 'getAvailable']);
-Route::apiResource('bookings', BookingController::class);
-```
-
-## 6. Controller
+## 5: Route
 
 ### Concept: 
-A controller is responsible for handling incoming requests, processing data, and returning the appropriate response.
+Routes in web applications define URL endpoints and map them to specific controller actions or handlers. In Laravel, routes are defined in route files and determine how the application responds to client requests for specific URLs. Routes can handle different HTTP methods (GET, POST, PUT, DELETE), accept parameters, apply middleware for authentication/authorization, and support route groups for organizing related endpoints.
 
 ### Code:
 ```php
-// app/Http/Controllers/BookingController.php
+<?php
+
+Route::get('/', function () {
+  if (Auth::check()) {
+      return redirect()->route('dashboard');
+  } else {
+      return redirect()->route('login');
+  }
+});
+
+Route::get('/dashboard', function () {
+    return Inertia::render('Dashboard');
+})->middleware(['auth', 'verified'])->name('dashboard');
+```
+
+### Review:
+Route: `/dashboard`
+
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/5.png?raw=true" alt="Dashboard route">
+  
+
+## 6: Controller
+
+### Concept:   
+Controllers in MVC architecture handle the business logic and act as intermediaries between models and views. They receive HTTP requests from routes, process the data using models, and return appropriate responses (views, JSON, redirects). Laravel controllers extend the base Controller class and typically contain methods that correspond to different actions like index, create, store, show, edit, update, and destroy for resource management.
+
+### Code:   
+```php
 <?php
 
 namespace App\Http\Controllers;
 
-use App\Models\Booking;
-use App\Models\Room;
+use App\Models\Rate;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
 
-class BookingController extends Controller
+class RateController extends Controller
 {
-    public function store(Request $request)
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(): Response
+    {
+        $rates = Rate::orderBy('created_at', 'desc')->get();
+        
+        return Inertia::render('Rate/Index', [
+            'rates' => $rates
+        ]);
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create(): Response
+    {
+        return Inertia::render('Rate/Create');
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'guest_id' => 'required|exists:guests,id',
-            'room_id' => 'required|exists:rooms,id',
-            'check_in_date' => 'required|date',
-            'check_out_date' => 'required|date|after:check_in_date',
+            'rate_name' => 'required|string|max:255',
+            'rate_description' => 'nullable|string',
+            'base_price' => 'required|numeric|min:0',
+            'total_rooms' => 'required|integer|min:0',
         ]);
+
+        Rate::create($validated);
+
+        return redirect()->route('rates.index')
+            ->with('success', 'Rate created successfully!');
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Rate $rate): Response
+    {
+        return Inertia::render('Rate/Show', [
+            'rate' => $rate->load('rooms')
+        ]);
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Rate $rate): RedirectResponse
+    {
+        $validated = $request->validate([
+            'rate_name' => 'required|string|max:255',
+            'rate_description' => 'nullable|string',
+            'base_price' => 'required|numeric|min:0',
+            'total_rooms' => 'required|integer|min:0',
+        ]);
+
+        $rate->update($validated);
+
+        return redirect()->route('rates.index')
+            ->with('success', 'Rate updated successfully!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Rate $rate): RedirectResponse
+    {
+        $rate->delete();
         
-        $booking = Booking::create($validated);
-        Room::where('id', $request->room_id)->update(['status' => 'booked']);
-        
-        return response()->json($booking, 201);
+        return redirect()->route('rates.index')
+            ->with('success', 'Rate deleted successfully!');
     }
 }
 ```
 
-## 7. View (React.js)
+## 7: View (React.js)
 
-### Concept:
-A view is the presentation layer that displays data and results to the user in a readable and structured format.
+### Concept:   
+Views in modern web applications are responsible for presenting data to users through user interfaces. React.js views are component-based, utilizing JSX syntax to create reusable UI elements. In Laravel with Inertia.js, React components serve as views that receive data from controllers as props. These components manage local state, handle user interactions, and provide dynamic, interactive user experiences while maintaining the benefits of server-side routing and data fetching.
 
-### Code:
-```jsx
-// app/bookings/page.js
-'use client';
+### Code:   
+```tsx
+import FrontDeskHeader from "@/Components/FrontDesk/FrontDeskHeader";
+import MonthCalendar from "@/Components/FrontDesk/MonthCalendar";
+import MonthSelector from "@/Components/FrontDesk/MonthSelector";
+import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
+import { CalendarMonth } from "@/types/front-desk";
+import { Head } from "@inertiajs/react";
+import { useState } from "react";
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-
-export default function BookingsPage() {
-  const [bookings, setBookings] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    // Fetch bookings from API
-    fetch('/api/bookings')
-      .then(res => res.json())
-      .then(data => {
-        setBookings(data);
-        setLoading(false);
-      })
-      .catch(err => {
-        console.error('Error fetching bookings:', err);
-        setLoading(false);
-      });
-  }, []);
-
+export default function FrontDeskIndex({ calendarData }: { calendarData: CalendarMonth[] }) {
+  const [selectedMonth, setSelectedMonth] = useState(0); // Selected month index
   return (
-    <div className="container mx-auto p-4">
-      <h1 className="text-2xl font-bold mb-4">Current Bookings</h1>
-      
-      {loading ? (
-        <p>Loading bookings...</p>
-      ) : (
-        <div className="bg-white rounded-lg shadow">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Booking #
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Guest
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Room
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Check In
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Check Out
-                </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                  Actions
-                </th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {bookings.map((booking) => (
-                <tr key={booking.id}>
-                  <td className="px-6 py-4 whitespace-nowrap">{booking.booking_number}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">{booking.guest?.name}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">{booking.room?.room_number}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">{booking.check_in_date}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">{booking.check_out_date}</td>
-                  <td className="px-6 py-4 whitespace-nowrap">
-                    <Link href={`/bookings/${booking.id}`} className="text-blue-600 hover:text-blue-900">
-                      View
-                    </Link>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+    <AuthenticatedLayout>
+      <Head title="Lịch đặt phòng" />
+      <div className="py-6">
+        <div className="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
+          {/* Header */}
+          <FrontDeskHeader />
+
+          {/* Month Selector */}
+          <MonthSelector
+            calendarData={calendarData}
+            selectedMonth={selectedMonth}
+            setSelectedMonth={setSelectedMonth}
+          />
+
+          {/* Calendar */}
+          <div className="overflow-x-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-gray-100">
+            <MonthCalendar month={calendarData[selectedMonth]} />
+          </div>
         </div>
-      )}
-    </div>
+      </div>
+    </AuthenticatedLayout>
   );
 }
 ```
+
+### Reviews
+UI for route `/front-desk`
+
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/7.png?raw=true"/>
