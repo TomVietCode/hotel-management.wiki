@@ -6,7 +6,7 @@
 
 ### Code:
 
-## 12. 
+## 12. Authentication
 
 ### Concept: 
 
