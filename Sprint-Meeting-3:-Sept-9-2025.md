@@ -2,10 +2,10 @@
 
 ## 5. Route
 
-**What it is:**  
+### Concept:
 A route defines the path (URL) that the application responds to and maps it to a specific controller function.
 
-**Example:**
+### Code:
 ```php
 // routes/api.php
 <?php
@@ -20,10 +20,10 @@ Route::apiResource('bookings', BookingController::class);
 
 ## 6. Controller
 
-**What it is:**  
+### Concept: 
 A controller is responsible for handling incoming requests, processing data, and returning the appropriate response.
 
-**Example:**
+### Code:
 ```php
 // app/Http/Controllers/BookingController.php
 <?php
@@ -53,12 +53,12 @@ class BookingController extends Controller
 }
 ```
 
-## 7. View (Next.js)
+## 7. View (React.js)
 
-**What it is:**  
+### Concept:
 A view is the presentation layer that displays data and results to the user in a readable and structured format.
 
-**Example:**
+### Code:
 ```jsx
 // app/bookings/page.js
 'use client';
