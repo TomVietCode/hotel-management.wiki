@@ -21,6 +21,9 @@ CREATE TABLE rooms (
 ```
 
 ### Review: 
+Table `rooms`
+
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/user-story-8.png?raw=true"/>
 
 ## 9: Migration
 
@@ -75,6 +78,14 @@ return new class extends Migration
 ```
 
 ### Review: 
+Make new migration file:
+
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/9-1.png?raw=true"/>
+
+Migrate changes:
+
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/9-2.png?raw=true"/>
+
 
 ## 10: Eloquent ORM
 
@@ -82,6 +93,9 @@ return new class extends Migration
 Eloquent ORM (Object-Relational Mapping) is Laravel's built-in database abstraction layer that allows developers to interact with databases using PHP objects instead of writing raw SQL queries. Each database table corresponds to a Model class that provides methods for querying, inserting, updating, and deleting records. Eloquent handles relationships between models, data validation, and provides features like query scopes, accessors, mutators, and model events.
 
 ### Code:   
+
+Command to generate new model: `php artisan make:model <ModelName>`
+
 ```php
 <?php
 
@@ -168,5 +182,3 @@ class Rate extends Model
     }
 }
 ```
-
-### Review: 
