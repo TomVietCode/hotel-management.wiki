@@ -67,3 +67,8 @@ php artisan migrate
 # Seed the database with initial data
 php artisan db:seed
 ```
+
+### Review
+
+`Connection information`
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/u13.png?raw=true"/>
