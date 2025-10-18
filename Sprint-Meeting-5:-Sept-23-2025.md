@@ -92,7 +92,21 @@ class RateController extends Controller
 ```
 
 **Review:**  
-*Suggested screenshot: The Rate Management page showing a list of rates (Read), with buttons for "Add New" (Create), "Edit" (Update), and "Delete".*
+Read `/rates`
+
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/u11-read.png?raw=true">
+
+Create `/rates`
+
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/u11-create.png?raw=true">
+
+Update `/rates`
+
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/u11-update.png?raw=true">
+
+Delete`/rates`
+
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/u11-del.png?raw=true">
 
 ## 12: Authentication
 
@@ -199,4 +213,6 @@ class ProfileController extends Controller
 ```
 
 **Review:**  
-*Suggested screenshot: The login page, and after successful login, the main dashboard showing the logged-in user's name in the navigation bar.*
+`/login`
+
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/u12.png?raw=true">
