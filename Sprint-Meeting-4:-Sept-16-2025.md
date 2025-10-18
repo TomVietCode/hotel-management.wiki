@@ -21,6 +21,10 @@ CREATE TABLE rooms (
 ```
 
 ### Review: 
+`database schema`
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/u8-1.png?raw=true"/>
+
+
 Table `rooms`
 
 <img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/user-story-8.png?raw=true"/>
