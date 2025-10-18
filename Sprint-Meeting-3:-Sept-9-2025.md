@@ -23,10 +23,9 @@ Route::get('/dashboard', function () {
 ```
 
 ### Review:
-Route: `/dashboard`
+`php artisan route:list`
 
-<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/5.png?raw=true" alt="Dashboard route">
-  
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/u5-1.png?raw=true" alt="Dashboard route">
 
 ## 6: Controller
 
@@ -170,6 +169,10 @@ export default function FrontDeskIndex({ calendarData }: { calendarData: Calenda
 ```
 
 ### Reviews
+UI for route : `/dashboard`
+
+<img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/u7-1.png?raw=true" alt="Dashboard route">
+
 UI for route `/front-desk`
 
 <img src="https://github.com/TomVietCode/hotel-management/blob/review-images/images/7.png?raw=true"/>
